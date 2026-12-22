@@ -112,28 +112,64 @@
         '<div class="ds">覆盖本科核心考点的独立试卷（多种题型）。</div><div class="go muted">🚧 即将推出</div></div>';
     }).join('');
 
+    const modPracticeCards = JX.modules.map(mod =>
+      '<button class="mod-card mod-practice" data-mod="' + mod.id + '">' +
+        '<div class="ico">' + mod.icon + '</div>' +
+        '<div class="nm">' + mod.name + '</div>' +
+        '<div class="ds">' + mod.desc + '</div>' +
+        '<div class="go"><span>' + mod.tasks.length + ' 题 · ' + mod.tasks.reduce((s, t) => s + t.pts, 0) + ' 分</span><span class="go-arrow">练习 →</span></div>' +
+      '</button>'
+    ).join('');
+
     app.innerHTML =
-      '<div class="screen">' +
-        '<div class="hero">' +
-          '<div class="kicker">江西省高职单招 · 财经商贸大类</div>' +
-          '<h1>职业技能 · 虚拟仿真实操 模拟机考</h1>' +
-          '<p>依据公开的 2027 年单招政策与财经商贸大类考试方案制作的练习软件：五科交互实操、自动评分、成绩记录；电脑与手机（iPhone / 安卓）均可使用，离线可用。</p>' +
-          '<div class="chips"><span class="chip">⏱ 全卷 90 分钟 / 300 分</span><span class="chip">💯 5 科各 60 分</span><span class="chip">🧩 ' + tasks.length + ' 道题 · 多种题型</span><span class="chip">📱 手机可用</span><span class="chip">🔒 无需联网</span></div>' +
-        '</div>' +
-        '<div class="home-grid">' +
-          '<div class="panel">' +
-            '<h3>开始练习</h3>' +
-            '<div class="actions">' +
-              '<button class="btn primary big block" data-act="start-exam">🚀 开始模拟机考（90 分钟 · 300 分）</button>' +
-              '<div class="small muted">考试模式：90 分钟倒计时，左侧题号导航，可标记题目；交卷后自动评分并生成逐题报告与解析。</div>' +
+      '<div class="screen home-screen">' +
+        '<div class="bento">' +
+          '<section class="bento-card hero span-8">' +
+            '<div class="hero-copy">' +
+              '<div class="kicker">江西省高职单招 · 财经商贸大类</div>' +
+              '<h1>职业技能 · 虚拟仿真实操<br>模拟机考</h1>' +
+              '<p>依据公开的 2027 年单招政策与财经商贸大类考试方案制作的练习软件：五科交互实操、自动评分、成绩记录；电脑与手机（iPhone / 安卓）均可使用。</p>' +
+              '<div class="chips"><span class="chip">⏱ 90 分钟</span><span class="chip">💯 300 分</span><span class="chip">🧩 ' + tasks.length + ' 道题</span><span class="chip">📱 手机可用</span><span class="chip">🔒 离线可用</span></div>' +
             '</div>' +
-            '<h3 style="margin-top:20px">考试结构说明</h3>' +
+            '<div class="hero-dial" aria-hidden="true">' +
+              '<div class="dial"><div class="dial-in"><b>300</b><span>满分 · 5 科</span></div></div>' +
+              '<div class="dial-tags"><span>' + tasks.length + ' 题</span><span>90 分钟</span><span>60 分 / 科</span></div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="bento-card start-card span-4">' +
+            '<div class="start-kicker">全卷模拟机考</div>' +
+            '<h2>准备好就开始</h2>' +
+            '<p class="small muted">倒计时 · 题号导航 · 标记题目 · 交卷自动评分与逐题解析。</p>' +
+            '<button class="btn primary big block" data-act="start-exam">🚀 开始模拟机考</button>' +
+            '<div class="mini-stats">' +
+              '<div><b>' + JX.modules.length + ' 科</b><span>各 60 分</span></div>' +
+              '<div><b>' + tasks.length + ' 题</b><span>多种题型</span></div>' +
+              '<div><b>90′</b><span>限时</span></div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="bento-card span-12">' +
+            '<div class="sec-head"><h3>单科专项模拟考试</h3><span class="sec-note">五科各一份独立试卷 · 逐步补齐中</span></div>' +
+            '<div class="mod-cards">' + examCards + '</div>' +
+          '</section>' +
+          '<section class="bento-card span-7">' +
+            '<div class="sec-head"><h3>分模块练习</h3><span class="sec-note">点击卡片进入 · 即时评分与解析</span></div>' +
+            '<div class="mod-cards">' + modPracticeCards + '</div>' +
+          '</section>' +
+          '<section class="bento-card span-5">' +
+            '<div class="sec-head"><h3>历史成绩</h3>' + (records.length ? '<span class="sec-note">共 ' + records.length + ' 次' + (best ? ' · 全卷最高 ' + best + ' 分' : '') + '</span>' : '') + '</div>' +
+            recHtml +
+            (records.length ? '<div style="margin-top:6px"><button class="btn sm" data-act="clear-records">清空成绩记录</button></div>' : '') +
+          '</section>' +
+          '<section class="bento-card span-7">' +
+            '<h3>考试结构说明</h3>' +
             '<ul class="small home-list" style="margin:0;padding-left:20px;line-height:1.9">' +
               '<li>五科各 <b>60 分</b>：会计基础、统计基础、金融基础、数字营销、智慧物流与供应链基础，合计 <b>300 分</b>、<b>90 分钟</b>。</li>' +
               '<li>对应 2027 年单招：职业技能统考 = 专业理论 150 分 + 技能实操 300 分（原始 450 分），按 原始分 ÷ 450 × 250 折算为 250 分计入录取总分。</li>' +
               '<li>本软件模拟的是其中的<b>技能实操（机考）</b>部分。财经商贸大类主考学校为江西财经职业学院，实际形式以主考学校公布的方案为准。</li>' +
             '</ul>' +
-            '<h3 style="margin-top:20px">📱 手机使用说明（iPhone / 安卓）</h3>' +
+          '</section>' +
+          '<section class="bento-card span-5">' +
+            '<h3>📱 手机使用说明（iPhone / 安卓）</h3>' +
             '<ol class="small home-list" style="margin:0;padding-left:20px;line-height:1.85">' +
               '<li>电脑和手机连接<b>同一个 Wi-Fi</b>；</li>' +
               '<li>在电脑上双击 <b>启动手机服务.bat</b>（弹出的小黑窗不要关闭）；</li>' +
@@ -141,24 +177,8 @@
               '<li>iPhone 可在 Safari 点“分享”→“添加到主屏幕”，像 App 一样全屏使用；</li>' +
               '<li>也可以把整个文件夹拷贝到手机上，用浏览器直接打开 <b>index.html</b>（若手机浏览器限制本地脚本加载，请改用上面的局域网方式，最稳定）。</li>' +
             '</ol>' +
-          '</div>' +
-          '<div class="panel">' +
-            '<h3>历史成绩' + (records.length ? ' <span class="small muted">（共 ' + records.length + ' 次' + (best ? ' · 全卷最高 ' + best + ' 分' : '') + '）</span>' : '') + '</h3>' +
-            recHtml +
-            (records.length ? '<div style="margin-top:6px"><button class="btn sm" data-act="clear-records">清空成绩记录</button></div>' : '') +
-          '</div>' +
+          '</section>' +
         '</div>' +
-        '<h3 style="margin:26px 0 10px;font-size:17px">单科专项模拟考试 <span class="small muted">（五科各一份独立试卷，正在逐步补齐中）</span></h3>' +
-        '<div class="mod-cards">' + examCards + '</div>' +
-        '<h3 style="margin:26px 0 10px;font-size:17px">分模块练习 <span class="small muted">（点击卡片进入，即时评分与解析）</span></h3>' +
-        '<div class="mod-cards">' + JX.modules.map(mod =>
-          '<button class="mod-card" data-mod="' + mod.id + '">' +
-            '<div class="ico">' + mod.icon + '</div>' +
-            '<div class="nm">' + mod.name + '</div>' +
-            '<div class="ds">' + mod.desc + '</div>' +
-            '<div class="go">' + mod.tasks.length + ' 题 · ' + mod.tasks.reduce((s, t) => s + t.pts, 0) + ' 分　进入练习 →</div>' +
-          '</button>'
-        ).join('') + '</div>' +
         '<div class="note">' +
           '<b>说明：</b>本软件为依据公开考试政策与财经商贸大类考试方案（主考学校：江西财经职业学院）相关公开信息、以及中职财经商贸类教学标准常见考点自制的练习工具，<b>不是官方机考系统</b>，题型、分值与界面仅供模拟练习；实际考试范围与形式以主考学校正式公布的方案为准。<br>' +
           '<b>操作提示：</b>手机与电脑操作相同——点选选项、下拉选择、填写数字（手机自动弹出数字键盘）、点击排序；练习模式下点击「提交本题」立即评分并显示解析。成绩记录保存在本机浏览器中。' +
@@ -244,7 +264,7 @@
         idx++;
         navHtml += '<button class="nav-item" data-nav="' + task.id + '"><span class="nav-num">' + idx + '</span><span class="nm">' + u.esc(task.title) + '</span><span class="flag" data-flag="' + task.id + '"></span></button>';
         mainHtml += '<div class="task-card hidden" data-card="' + task.id + '">' +
-          '<div class="task-head"><h2>' + u.esc(task.title) + '</h2><span class="pts-chip">' + task.pts + ' 分</span><span class="task-meta">第 ' + idx + ' 题 · 建议用时 ' + (task.time || '—') + '</span></div>' +
+          '<div class="task-head"><span class="q-idx" aria-hidden="true">' + String(idx).padStart(2, '0') + '</span><div class="q-title-wrap"><h2>' + u.esc(task.title) + '</h2><div class="task-meta">第 ' + idx + ' 题 · 建议用时 ' + (task.time || '—') + '</div></div><span class="pts-chip">' + task.pts + ' 分</span></div>' +
           '<div class="brief">' + task.brief + '</div>' +
           '<div data-work></div>' +
           '<div class="foot-bar">' +
@@ -265,10 +285,11 @@
           '<div class="brand"><span class="dot"></span><span class="bt">' + u.esc(cfg.topTitle) + '</span></div>' +
           '<span class="who">模拟考生</span>' +
           '<span class="spacer"></span>' +
-          '<span class="who" data-progress></span>' +
+          '<span class="prog-pill" data-progress>0 / ' + flat.length + '</span>' +
           '<div class="timer" data-timer>' + u.fmtTimer(cfg.duration) + '</div>' +
           '<button class="btn sm accent" data-act="submit">交卷</button>' +
         '</div>' +
+        '<div class="exam-progress" aria-hidden="true"><i data-exam-bar style="width:0%"></i></div>' +
         '<div class="exam-body">' +
           '<aside class="exam-nav">' + navHtml +
             '<div class="nav-foot"><div class="legend">⚑ 已标记 · 共 ' + flat.length + ' 题 · 满分 ' + totalPts + ' 分<br>点击题号可跳转，答案在交卷前均可修改。</div></div>' +
@@ -296,7 +317,8 @@
       main.querySelectorAll('.task-card').forEach(c => c.classList.toggle('hidden', c.getAttribute('data-card') !== id));
       app.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.getAttribute('data-nav') === id));
       const visitedCnt = Object.keys(state.exam.visited).length;
-      const pg = app.querySelector('[data-progress]'); if (pg) pg.textContent = '已查看 ' + visitedCnt + ' / ' + tasks.length + ' 题';
+      const pg = app.querySelector('[data-progress]'); if (pg) pg.textContent = visitedCnt + ' / ' + tasks.length;
+      const bar = app.querySelector('[data-exam-bar]'); if (bar) bar.style.width = Math.round(visitedCnt / tasks.length * 100) + '%';
       const cur = state.exam.cards[id].el;
       cur.scrollIntoView({ block: 'nearest' });
       main.scrollTop = 0;
@@ -386,7 +408,7 @@
     mod.tasks.forEach((task, i) => {
       navHtml += '<button class="nav-item" data-nav="' + task.id + '"><span class="nav-num">' + (i + 1) + '</span><span class="nm">' + u.esc(task.title) + '</span><span class="flag" data-mark="' + task.id + '"></span></button>';
       mainHtml += '<div class="task-card hidden" data-card="' + task.id + '">' +
-        '<div class="task-head"><h2>' + u.esc(task.title) + '</h2><span class="pts-chip">' + task.pts + ' 分</span><span class="task-meta">' + mod.name + ' · 练习模式</span></div>' +
+        '<div class="task-head"><span class="q-idx" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span><div class="q-title-wrap"><h2>' + u.esc(task.title) + '</h2><div class="task-meta">' + mod.name + ' · 练习模式</div></div><span class="pts-chip">' + task.pts + ' 分</span></div>' +
         '<div class="brief">' + task.brief + '</div>' +
         '<div data-work></div>' +
         '<div class="foot-bar">' +
@@ -494,11 +516,12 @@
     const explainHtml = isSubject
       ? '专项模拟：本科目共 <b>' + rec.max + '</b> 分，覆盖本科目各核心考点，用于查漏补缺；正式单招中本科目属于职业技能统考（专业理论 + 技能实操）的考查内容之一，本卷为专项练习模拟，不计入单招折算。'
       : '折算参考：单招职业技能总分 = 专业理论 150 + 技能实操 300 = 450 分，按 原始分 ÷ 450 × 250 折算为 250 分计入录取总分。本次实操得分 <b>' + rec.total + '</b> / ' + rec.max + '，折算后实操部分约占 <b>' + conv + '</b> 分（实操满分折算为 167 分）。';
-    const modBars = rec.modules.map(m =>
-      '<div class="mod-bar-card"><div class="nm">' + (m.icon || '') + ' ' + m.name + '</div>' +
-      '<div class="val">' + m.score + '<small> / ' + m.max + '</small></div>' +
-      '<div class="bar"><i style="width:' + (m.max ? Math.round(m.score / m.max * 100) : 0) + '%"></i></div></div>'
-    ).join('');
+    const modBars = rec.modules.map(m => {
+      const mp = m.max ? Math.round(m.score / m.max * 100) : 0;
+      return '<div class="mod-bar-card"><div class="mod-ring" style="--p:' + mp + '" aria-hidden="true"><span>' + mp + '%</span></div>' +
+        '<div class="mod-meta"><div class="nm">' + (m.icon || '') + ' ' + m.name + '</div>' +
+        '<div class="val">' + m.score + '<small> / ' + m.max + '</small></div></div></div>';
+    }).join('');
     let rows = '';
     rec.modules.forEach(m => {
       m.tasks.forEach(t => {
@@ -517,25 +540,27 @@
 
     app.innerHTML =
       '<div class="screen">' +
-        '<div class="panel">' +
+        '<div class="panel report-panel">' +
           '<div class="report-head">' +
-            '<div>' +
-              '<div class="small muted" style="letter-spacing:1px;font-weight:700">' + reportTitle + '</div>' +
-              '<div class="report-title" style="font-size:17px;font-weight:700;margin-top:2px">' + u.esc(rec.title || '全卷模拟机考（财经商贸大类）') + '</div>' +
-              '<div class="score-big" style="margin-top:6px">' + rec.total + '<small> / ' + rec.max + '</small></div>' +
-              '<div class="score-sub">' + rec.date + '　·　用时 ' + u.fmtTime(rec.durationSec || 0) + '　·　等级参考：<b>' + ratingTxt + '</b></div>' +
+            '<div class="score-ring" style="--p:' + Math.round(pct * 100) + '"><div class="score-ring-in">' +
+              '<div class="score-big">' + rec.total + '<small> / ' + rec.max + '</small></div>' +
+              '<div class="score-cap">得分</div>' +
+            '</div></div>' +
+            '<div class="report-info">' +
+              '<div class="report-tags"><span class="tag-pill">' + reportTitle + '</span><span class="tag-pill rating">' + ratingTxt + '</span><span class="tag-pill soft">用时 ' + u.fmtTime(rec.durationSec || 0) + '</span></div>' +
+              '<div class="report-title">' + u.esc(rec.title || '全卷模拟机考（财经商贸大类）') + '</div>' +
+              '<div class="score-sub">' + rec.date + '</div>' +
               '<div class="score-sub" style="margin-top:8px;max-width:680px">' + explainHtml + '</div>' +
             '</div>' +
-            '<div style="flex:1"></div>' +
-            '<div style="font-size:64px;line-height:1">' + (pct >= 0.85 ? '🏆' : pct >= 0.6 ? '💪' : '📚') + '</div>' +
+            '<div class="report-emoji" aria-hidden="true">' + (pct >= 0.85 ? '🏆' : pct >= 0.6 ? '💪' : '📚') + '</div>' +
           '</div>' +
           '<div class="mod-bars">' + modBars + '</div>' +
         '</div>' +
         '<div class="panel" style="margin-top:16px">' +
           '<h3>逐题成绩与解析</h3>' +
-          '<table class="tbl"><thead><tr><th style="width:30%">题目</th><th style="width:90px">得分</th><th>评分明细与解析</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '<div class="table-wrap"><table class="tbl"><thead><tr><th style="width:30%">题目</th><th style="width:90px">得分</th><th>评分明细与解析</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '</div>' +
-        '<div class="foot-bar">' +
+        '<div class="foot-bar report-foot">' +
           '<button class="btn primary" data-act="home">返回首页</button>' +
           (opts.record ? '' : '<button class="btn accent" data-act="again">再考一次</button>') +
         '</div>' +

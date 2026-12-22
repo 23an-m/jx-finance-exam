@@ -103,7 +103,7 @@
   // 生成单选列表 HTML（name 需唯一）
   u.radioList = function (name, options) {
     return '<div class="opt-list" data-radio="' + u.esc(name) + '">' + options.map((op, i) =>
-      '<label class="opt"><input type="radio" name="' + u.esc(name) + '" value="' + i + '"><span>' + op + '</span></label>'
+      '<label class="opt"><input type="radio" name="' + u.esc(name) + '" value="' + i + '"><span class="opt-key" aria-hidden="true">' + u.letters[i] + '</span><span class="opt-txt">' + op + '</span></label>'
     ).join('') + '</div>';
   };
 
