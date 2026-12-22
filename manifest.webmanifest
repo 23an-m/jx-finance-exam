@@ -1,0 +1,13 @@
+{
+  "name": "江西单招财经商贸大类 · 虚拟仿真实操模拟机考",
+  "short_name": "财经模考",
+  "description": "江西单招财经商贸大类虚拟仿真实操模拟机考（手机版）",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef2f7",
+  "theme_color": "#0b2559",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
