@@ -76,18 +76,21 @@
   /* ---------------- D3 营销数据指标计算（18 分） ---------------- */
   const funnelSVG =
     '<svg viewBox="0 0 460 188" role="img" aria-label="营销漏斗图" class="chart-svg">' +
-    '<text x="230" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155">某网店 7 天推广数据（营销漏斗）</text>' +
-    '<text x="96" y="48" text-anchor="end" font-size="12" fill="#475569">曝光（展现）</text>' +
-    '<rect x="106" y="30" width="310" height="30" rx="6" fill="#2563eb"/>' +
+    '<defs><linearGradient id="fn1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>' +
+    '<linearGradient id="fn2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>' +
+    '<linearGradient id="fn3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>' +
+    '<text x="230" y="18" text-anchor="middle" font-size="12.5" font-weight="700" fill="#cfe0ff">某网店 7 天推广数据（营销漏斗）</text>' +
+    '<text x="96" y="48" text-anchor="end" font-size="12" fill="#a9bcd9">曝光（展现）</text>' +
+    '<rect x="106" y="30" width="310" height="30" rx="7" fill="url(#fn1)" fill-opacity="0.92"/>' +
     '<text x="261" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">100,000 次</text>' +
-    '<text x="96" y="88" text-anchor="end" font-size="12" fill="#475569">点击</text>' +
-    '<rect x="106" y="70" width="240" height="30" rx="6" fill="#0ea5e9"/>' +
+    '<text x="96" y="88" text-anchor="end" font-size="12" fill="#a9bcd9">点击</text>' +
+    '<rect x="106" y="70" width="240" height="30" rx="7" fill="url(#fn2)" fill-opacity="0.92"/>' +
     '<text x="226" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5,000 次</text>' +
-    '<text x="96" y="128" text-anchor="end" font-size="12" fill="#475569">成交</text>' +
-    '<rect x="106" y="110" width="150" height="30" rx="6" fill="#0d9488"/>' +
+    '<text x="96" y="128" text-anchor="end" font-size="12" fill="#a9bcd9">成交</text>' +
+    '<rect x="106" y="110" width="150" height="30" rx="7" fill="url(#fn3)" fill-opacity="0.92"/>' +
     '<text x="181" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">250 单</text>' +
-    '<text x="106" y="166" font-size="12" fill="#475569">成交金额：25,000 元　　推广花费：2,000 元</text>' +
-    '<text x="106" y="182" font-size="11" fill="#94a3b8">注：转化率 = 成交单数 ÷ 点击次数；ROI = 成交金额 ÷ 推广花费</text>' +
+    '<text x="106" y="166" font-size="12" fill="#a9bcd9">成交金额：25,000 元　　推广花费：2,000 元</text>' +
+    '<text x="106" y="182" font-size="11" fill="#7c90b0">注：转化率 = 成交单数 ÷ 点击次数；ROI = 成交金额 ÷ 推广花费</text>' +
     '</svg>';
 
   const d3 = {

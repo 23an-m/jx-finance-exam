@@ -12,8 +12,8 @@
 
   function barChartSVG() {
     const data = [
-      { label: '一季度', v: 120, c: '#2563eb' }, { label: '二季度', v: 150, c: '#0ea5e9' },
-      { label: '三季度', v: 180, c: '#0d9488' }, { label: '四季度', v: 150, c: '#6366f1' }
+      { label: '一季度', v: 120, c: '#38bdf8' }, { label: '二季度', v: 150, c: '#60a5fa' },
+      { label: '三季度', v: 180, c: '#34d399' }, { label: '四季度', v: 150, c: '#a78bfa' }
     ];
     const W = 480, H = 250, ml = 46, mr = 14, mt = 26, mb = 34;
     const plotH = H - mt - mb, maxY = 200;
@@ -21,18 +21,18 @@
     let s = '<svg viewBox="0 0 480 250" role="img" aria-label="2026年各季度销售额条形图" class="chart-svg">';
     for (let g = 0; g <= 200; g += 50) {
       const yy = y(g);
-      s += '<line x1="' + ml + '" y1="' + yy + '" x2="' + (W - mr) + '" y2="' + yy + '" stroke="#e2e8f0" stroke-width="1"/>';
-      s += '<text x="' + (ml - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#64748b">' + g + '</text>';
+      s += '<line x1="' + ml + '" y1="' + yy + '" x2="' + (W - mr) + '" y2="' + yy + '" stroke="rgba(148,197,255,0.16)" stroke-width="1"/>';
+      s += '<text x="' + (ml - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#8fa3c4">' + g + '</text>';
     }
     const bw = 54, step = (W - ml - mr) / 4;
     data.forEach((d, i) => {
       const x = ml + step * i + (step - bw) / 2, yy = y(d.v);
-      s += '<rect x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + (mt + plotH - yy) + '" rx="5" fill="' + d.c + '"/>';
-      s += '<text x="' + (x + bw / 2) + '" y="' + (yy - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">' + d.v + '</text>';
-      s += '<text x="' + (x + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12" fill="#475569">' + d.label + '</text>';
+      s += '<rect x="' + x + '" y="' + yy + '" width="' + bw + '" height="' + (mt + plotH - yy) + '" rx="6" fill="' + d.c + '" fill-opacity="0.92"/>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (yy - 6) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#e8f0ff">' + d.v + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - 10) + '" text-anchor="middle" font-size="12" fill="#a9bcd9">' + d.label + '</text>';
     });
-    s += '<line x1="' + ml + '" y1="' + (mt + plotH) + '" x2="' + (W - mr) + '" y2="' + (mt + plotH) + '" stroke="#94a3b8" stroke-width="1.5"/>';
-    s += '<text x="' + ml + '" y="' + (mt - 10) + '" font-size="11.5" fill="#64748b">某公司 2026 年各季度销售额（单位：万元）</text>';
+    s += '<line x1="' + ml + '" y1="' + (mt + plotH) + '" x2="' + (W - mr) + '" y2="' + (mt + plotH) + '" stroke="rgba(148,197,255,0.35)" stroke-width="1.5"/>';
+    s += '<text x="' + ml + '" y="' + (mt - 10) + '" font-size="11.5" fill="#a9bcd9">某公司 2026 年各季度销售额（单位：万元）</text>';
     s += '</svg>';
     return s;
   }

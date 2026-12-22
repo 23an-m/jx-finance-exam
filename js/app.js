@@ -128,13 +128,13 @@
               '<div class="small muted">考试模式：90 分钟倒计时，左侧题号导航，可标记题目；交卷后自动评分并生成逐题报告与解析。</div>' +
             '</div>' +
             '<h3 style="margin-top:20px">考试结构说明</h3>' +
-            '<ul class="small" style="margin:0;padding-left:20px;color:#475569;line-height:1.9">' +
+            '<ul class="small home-list" style="margin:0;padding-left:20px;line-height:1.9">' +
               '<li>五科各 <b>60 分</b>：会计基础、统计基础、金融基础、数字营销、智慧物流与供应链基础，合计 <b>300 分</b>、<b>90 分钟</b>。</li>' +
               '<li>对应 2027 年单招：职业技能统考 = 专业理论 150 分 + 技能实操 300 分（原始 450 分），按 原始分 ÷ 450 × 250 折算为 250 分计入录取总分。</li>' +
               '<li>本软件模拟的是其中的<b>技能实操（机考）</b>部分。财经商贸大类主考学校为江西财经职业学院，实际形式以主考学校公布的方案为准。</li>' +
             '</ul>' +
             '<h3 style="margin-top:20px">📱 手机使用说明（iPhone / 安卓）</h3>' +
-            '<ol class="small" style="margin:0;padding-left:20px;color:#475569;line-height:1.85">' +
+            '<ol class="small home-list" style="margin:0;padding-left:20px;line-height:1.85">' +
               '<li>电脑和手机连接<b>同一个 Wi-Fi</b>；</li>' +
               '<li>在电脑上双击 <b>启动手机服务.bat</b>（弹出的小黑窗不要关闭）；</li>' +
               '<li>iPhone 用 Safari、安卓用系统浏览器，打开窗口里显示的 <b>http://192.168.x.x:8080</b> 地址；</li>' +
@@ -396,7 +396,7 @@
           '<button class="btn ghost sm" data-act="prev">← 上一题</button>' +
           '<button class="btn ghost sm" data-act="next">下一题 →</button>' +
         '</div>' +
-        '<div data-result></div>' +
+        '<div data-result aria-live="polite"></div>' +
       '</div>';
     });
     navHtml += '</div><div class="nav-foot"><div class="legend">练习模式：做完一题点击「提交本题」立即评分并显示解析。<br>成绩不会计入模拟机考记录。</div></div>';
@@ -434,7 +434,7 @@
       const res = pr.results[id];
       const el = app.querySelector('[data-mark="' + id + '"]');
       if (!el) return;
-      if (res) { el.textContent = res.score + '分'; el.style.color = res.score >= res.max * 0.6 ? '#16a34a' : '#dc2626'; el.style.fontWeight = '700'; }
+      if (res) { el.textContent = res.score + '分'; el.style.color = res.score >= res.max * 0.6 ? '#34d399' : '#fb7185'; el.style.fontWeight = '700'; }
       else { el.textContent = ''; }
     }
     function go(id) {
@@ -509,7 +509,7 @@
             itemSuffix(it) + '</span></li>'
           ).join('') + '</ul>' +
           (task && task.solution ? '<div class="solution">' + task.solution + '</div>' : '') + '</details>';
-        const cls = t.score >= t.pts * 0.85 ? 'color:#15803d' : (t.score >= t.pts * 0.6 ? 'color:#b45309' : 'color:#b91c1c');
+        const cls = t.score >= t.pts * 0.85 ? 'color:#34d399' : (t.score >= t.pts * 0.6 ? 'color:#fbbf24' : 'color:#fb7185');
         rows += '<tr><td><div class="small muted">' + m.name + '</div><div>' + u.esc(t.title) + '</div></td>' +
           '<td class="sc" style="' + cls + '">' + t.score + ' / ' + t.pts + '</td><td>' + detail + '</td></tr>';
       });
@@ -521,7 +521,7 @@
           '<div class="report-head">' +
             '<div>' +
               '<div class="small muted" style="letter-spacing:1px;font-weight:700">' + reportTitle + '</div>' +
-              '<div style="font-size:17px;font-weight:700;margin-top:2px;color:#1e3a8a">' + u.esc(rec.title || '全卷模拟机考（财经商贸大类）') + '</div>' +
+              '<div class="report-title" style="font-size:17px;font-weight:700;margin-top:2px">' + u.esc(rec.title || '全卷模拟机考（财经商贸大类）') + '</div>' +
               '<div class="score-big" style="margin-top:6px">' + rec.total + '<small> / ' + rec.max + '</small></div>' +
               '<div class="score-sub">' + rec.date + '　·　用时 ' + u.fmtTime(rec.durationSec || 0) + '　·　等级参考：<b>' + ratingTxt + '</b></div>' +
               '<div class="score-sub" style="margin-top:8px;max-width:680px">' + explainHtml + '</div>' +
